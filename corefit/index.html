@@ -279,6 +279,7 @@ dialog::backdrop{background:#150e0973;-webkit-backdrop-filter:blur(9px);backdrop
 @media(max-width:899px){.mySun{--s:min(86vw,45svh)}[data-s=list]:not([hidden]){justify-content:space-between;gap:10px}[data-s=list] .dial{margin:auto}.goals{max-width:min(86vw,400px)}.whName{font-size:14.5px;min-height:36px}}
 @media(max-width:899px) and (max-height:620px){.mySun{--s:min(74vw,38svh)}#wheel{margin-block:24px 14px}[data-s=spin] .head{min-height:84px}}
 @media(min-width:900px){[data-s=list]:not([hidden]){grid-template:"d ." 1fr "d h" auto "d g" auto "d l" auto "d e" auto "d k" auto "d ." 1fr/minmax(0,1.1fr) minmax(0,1fr)}.goals{grid-area:g;max-width:440px;margin:28px 0 0;font-size:16px}.links{grid-area:l;justify-content:flex-start;margin:20px 0 0 -12px}#listErr{grid-area:e}[data-s=list] .dock{padding-top:8px}.steps>section[data-s=spin]{max-width:560px}#wheel{--d:min(46vw,calc(100vh - 400px),560px);margin-top:40px}[data-s=spin] .head{min-height:0}[data-s=spin] .dock{justify-content:center;padding-top:10px}[data-s=spin] .dock .btn{flex:0 1 300px}}
+#goCheck:disabled{opacity:1;cursor:default;background:#ffe9c71f;color:#fbe8c4;box-shadow:inset 0 0 0 1px #ffe9c740}.links{flex-wrap:wrap}
 </style>
 <script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion:reduce)').matches||(location.hash&&location.hash!=='#home')||/[?&][ms]=/.test(location.search)?'':' play')+(/^#(card|reception|team)$/.test(location.hash)||/[?&][ms]=/.test(location.search)?' oncard':'')</script>
 </head>
@@ -349,7 +350,7 @@ dialog::backdrop{background:#150e0973;-webkit-backdrop-filter:blur(9px);backdrop
     <details><summary>How do I start?</summary><p>Scan the QR at reception, or press Start my card here. Sign in with Google one time only, add your name and number, and you are in.</p></details>
     <details><summary>When can I spin the wheel?</summary><p>At 12 sessions, and again at 36. After 36 a new round starts. There is no time limit, and one check-in counts for each day.</p></details>
     <details><summary>What if I get Try again later?</summary><p>You can spin once more after your next check-in.</p></details>
-    <details><summary>How do I check in?</summary><p>After class, press Check in. Your phone finds the studio, or you tap its name. Once a day, and no codes.</p></details>
+    <details><summary>How do I check in?</summary><p>After class, press Check in. Your phone finds the studio, or you tap its name. Only one check-in is allowed in a day, across all studios.</p></details>
     <details><summary>Can I go to different studios?</summary><p>Yes. Check in at whichever studio you train at. Your card records the studio and the time.</p></details>
     <details><summary>Why does it ask for my location?</summary><p>Only to confirm that you are at the studio when you check in. We keep the distance, never the place. If you say no, the team confirms your visit instead.</p></details>
     <details><summary>Do I have to add a photo?</summary><p>No. You can add one to any visit if you like. Only the Corefit Plus team sees it.</p></details>
@@ -380,7 +381,7 @@ dialog::backdrop{background:#150e0973;-webkit-backdrop-filter:blur(9px);backdrop
     <section data-s="list"><div class="head"><h2 tabindex="-1" id="listH"></h2><p class="dim" id="listP"></p></div>
       <div class="dial"><div class="sunD mySun" id="mySun"><i class="sunGlow"></i><svg class="sunOff" viewBox="0 0 200 200" aria-hidden="true" id="rays"></svg><div class="sunP" id="rayOn"></div><div class="sunC"><div class="sunV"><b id="num"></b><span id="numOf"></span></div></div></div></div>
       <div class="goals" id="goals" aria-hidden="true"><i class="gBar"><i id="gFill"></i></i><span><b></b>Spin at 12</span><span><b></b>Spin at 36</span></div>
-      <div class="links"><button class="link" id="addPic" hidden>Add a photo</button><button class="link" id="goVisits" hidden>My visits</button><button class="link" id="goCoupon" hidden>My coupon</button></div>
+      <div class="links"><button class="link" id="addPic" hidden>Add a photo</button><button class="link" id="goVisits" hidden>My visits</button><button class="link" id="goCoupon" hidden>My coupon</button><button class="link" id="demoNext" hidden>Demo: next day</button></div>
       <input type="file" id="file" accept="image/*" class="sr" tabindex="-1" aria-label="Photo for this visit"><p class="err" id="listErr" role="alert"></p>
       <div class="dock"><button class="btn" id="goCheck">Check in</button><button class="btn line" id="goPoster" hidden><svg class="i"><use href="#i-share"/></svg>Share</button></div></section>
 
@@ -425,7 +426,7 @@ dialog::backdrop{background:#150e0973;-webkit-backdrop-filter:blur(9px);backdrop
   <div class="more"><button class="link" id="posterSave">Save picture</button><button class="link" id="capCopy">Copy caption</button></div>
   <p class="small dim" id="shareNote" role="status"></p></div></dialog>
 <dialog id="visits" class="share" aria-labelledby="visitsH"><div><header><h2 id="visitsH">My visits</h2><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></header><ul id="visitList"></ul><p class="small dim">Photos are up to you. Only the studio team sees them.</p></div></dialog>
-<dialog id="demoBox" aria-labelledby="demoH"><div><h2 id="demoH">Demo menu</h2><p>Each check-in here counts as a new day.</p>
+<dialog id="demoBox" aria-labelledby="demoH"><div><h2 id="demoH">Demo menu</h2><p>One check-in a day, as in real life. Use Demo: next day on the card to go on.</p>
   <div class="two"><button class="btn line" data-demo="0">New member</button><button class="btn line" data-demo="7">7 sessions</button><button class="btn line" data-demo="11">11 sessions</button><button class="btn line" data-demo="12">12, spin ready</button><button class="btn line" data-demo="35">35 sessions</button><button class="btn line" data-demo="36">36, spin ready</button></div>
   <button class="btn" data-demo="team">Team approvals</button><button class="btn" data-demo="reception">QR for reception</button>
   <label for="demoPrize">Where the wheel stops<select class="in" id="demoPrize"></select></label>
@@ -3057,12 +3058,12 @@ const demo = {
   // the newest visit is today, or yesterday when the demo starts with some. Each new check-in moves the others back a day
   dated() { const s = this.s, n = s.days.length; return s.days.map((d, i) => ({ ...d, day: iso(new Date(Date.now() - (n - 1 - i + s.off) * 864e5)) })); },
   view() { const s = this.s, ds = this.dated().filter(d => d.review !== 'no'), n = ds.length, from = n ? Math.floor((n - 1) / 36) * 36 : 0, open = [12, 36, 48, 72].filter(k => k <= n), find = f => open.find(k => f(s.spins[k])) || null;
-    return { token: 'demo', me: this.me, total: n, from, days: ds.slice(from), refused: s.days.length - n, today: null, ready: find(x => !x || (!x.prizeId && x.seen !== s.days.length)), later: find(x => x && !x.prizeId && x.seen === s.days.length), coupons: open.filter(k => s.spins[k]?.code).map(k => ({ n: k, ...s.spins[k] })).reverse(), config: {} }; },
+    return { token: 'demo', me: this.me, total: n, from, days: ds.slice(from), refused: s.days.length - n, today: s.days.length && !s.off ? iso(new Date()) : null, ready: find(x => !x || (!x.prizeId && x.seen !== s.days.length)), later: find(x => x && !x.prizeId && x.seen === s.days.length), coupons: open.filter(k => s.spins[k]?.code).map(k => ({ n: k, ...s.spins[k] })).reverse(), config: {} }; },
   async signin() { await wait(500); return { known: !!this.me, google: { name: 'Asha Mehra', picture: '' }, config: {} }; },
   async profile(d) { await wait(400); this.me = { name: d.name, phone: d.phone, studio: d.studio, photo: !!(d.photo || this.me?.photo) }; return this.view(); },
   async avatar() { return { image: null }; },
   async card() { if (!this.me) throw { code: 'sign_in' }; return this.view(); },
-  async checkin({ studio }) { await wait(700); const s = this.s, t = new Date(); s.days.push({ id: 'n' + Date.now(), time: `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`, studio: studio || 'Noida', photo: false, review: 'ok', loc: 'here' }); s.off = 0; this.s = s; const v = this.view(); return { ...v, fresh: v.days.at(-1) }; },
+  async checkin({ studio }) { await wait(700); const s = this.s, t = new Date(); if (s.days.length && !s.off) throw { code: 'today' }; s.days.push({ id: 'n' + Date.now(), time: `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`, studio: studio || 'Noida', photo: false, review: 'ok', loc: 'here' }); s.off = 0; this.s = s; const v = this.view(); return { ...v, fresh: v.days.at(-1) }; },
   async photo({ day, image }) { const s = this.s, d = s.days.find(d => d.id === day); if (d) { d.photo = !!image; d.own = true; this.s = s; } return { ok: true }; },
   async spin() { await wait(600); const s = this.s, n = this.view().ready; if (!n) throw { code: 'not_ready' }; const on = [...CFG.prizes, null], want = $('demoPrize').value, p = want === 'later' ? null : CFG.prizes.find(p => p.id === want) || on[Math.floor(rnd() * 4)], abc = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
     s.spins[n] = { seen: s.days.length, at: Date.now(), ...(p ? { prizeId: p.id, code: `CF-${p.code}-${Array.from({ length: 6 }, () => abc[Math.floor(rnd() * abc.length)]).join('')}` } : {}) }; this.s = s; return { ...this.view(), result: p ? { n, prizeId: p.id, code: s.spins[n].code } : { n, again: true } }; },
@@ -3159,10 +3160,10 @@ function paintList(fresh) {
   const n = done(), l = leg(), left = l.to - n, last = S.days.at(-1), key = `${token}|${l.all}|${l.on}`; fresh = fresh === true;
   $('who').textContent = ''; $('listErr').textContent = '';
   $('listH').textContent = S.ready ? 'Your wheel is ready' : S.later ? 'Spin again next visit' : n ? `${word(left)} more to your spin` : 'Light your first arch';
-  $('listP').textContent = unsent ? 'A photo could not be sent. Please show it at reception.' : fresh ? `Checked in, ${clock(last.time)}, ${last.studio}` : S.refused ? `${word(S.refused)} ${S.refused === 1 ? 'check-in was' : 'check-ins were'} not accepted. Ask at reception.` : S.ready ? 'Spin it now, or keep it for later.' : S.later ? 'One more check-in opens the wheel.' : S.today ? `Done for today, ${clock(last.time)}, ${last.studio}`.replace(', ,', ',') : n ? 'After class, check in at any studio.' : 'After class, check in at any studio.';
+  $('listP').textContent = unsent ? 'A photo could not be sent. Please show it at reception.' : fresh ? `Checked in, ${clock(last.time)}, ${last.studio}` : S.refused ? `${word(S.refused)} ${S.refused === 1 ? 'check-in was' : 'check-ins were'} not accepted. Ask at reception.` : S.ready ? 'Spin it now, or keep it for later.' : S.later ? 'One more check-in opens the wheel.' : S.today ? 'One check-in a day. See you at your next class.' : n ? 'After class, check in at any studio.' : 'After class, check in at any studio.';
   $('num').textContent = n; $('numOf').textContent = `of ${l.to}`; $('mySun').setAttribute('role', 'img'); $('mySun').setAttribute('aria-label', `${n} of ${l.to} sessions`);
   const won = k => S.coupons.some(c => c.n === S.from + k); [...$('goals').querySelectorAll('span')].forEach((s, i) => { const k = C.spins[i]; s.className = won(k) ? 'won' : S.ready === S.from + k ? 'now' : ''; s.lastChild.textContent = won(k) ? 'Reward won' : `Spin at ${k}`; }); $('gFill').style.transform = `scaleX(${Math.min(1, n / C.spins[1])})`;
-  $('goCheck').disabled = false; $('goCheck').textContent = S.ready ? 'Spin the wheel' : 'Check in'; $('goCheck').hidden = !S.ready && !!S.today; $('goPoster').hidden = !n; $('goVisits').hidden = !n; $('goCoupon').hidden = !S.coupons.length; $('goCoupon').textContent = S.coupons.length > 1 ? 'My coupons' : 'My coupon';
+  paintCheck(); $('demoNext').hidden = !DEMO || !S.today; $('goPoster').hidden = !n; $('goVisits').hidden = !n; $('goCoupon').hidden = !S.coupons.length; $('goCoupon').textContent = S.coupons.length > 1 ? 'My coupons' : 'My coupon';
   const today = last && (fresh || last.day === S.today) && !last.photo && !localPic(idOf(last)); $('addPic').hidden = !today; $('goVisits').classList.toggle('only', !today); dockState();
   rays(l.all); const on = [...$('rayOn').children], first = shown !== key; shown = key; $('mySun').style.setProperty('--on', n / l.to);
   on.forEach((r, i) => { r.style.transitionDelay = !first || calm ? '0s' : fresh ? (i === l.on - 1 ? '.5s' : '0s') : `${(.3 + i * .7 / l.all).toFixed(2)}s`; if (fresh) r.classList.toggle('on', i < l.on - 1); else if (first) r.classList.remove('on'); });
@@ -3187,11 +3188,14 @@ const askPlace = () => placeNow ??= DEMO || !navigator.geolocation ? Promise.res
 /* check in: one tap, once a day. The phone finds the studio, or the member taps its name */
 const CODE = { today: 'You have already checked in today.', busy: 'The system is busy. Try again in a minute.', offline: 'No connection. Check your internet and try again.' };
 let busy = false, chosen = '';
+// One check-in a day. The button says so until tomorrow
+function paintCheck() { const over = !S.ready && !!S.today; $('goCheck').disabled = over; $('goCheck').textContent = S.ready ? 'Spin the wheel' : over ? 'Checked in today' : 'Check in'; }
+$('demoNext').onclick = () => { const s = demo.s; s.off = 1; demo.s = s; take(demo.view()); paintList(); };
 async function checkIn(studio = '', sure = false) { if (busy) return; busy = true; chosen = studio; $('listErr').textContent = $('whereErr').textContent = ''; $('goCheck').textContent = 'Checking in'; $('goCheck').disabled = true; $('whereList').classList.add('busy');
   try { const where = await askPlace(); take(await service.checkin({ studio, where, sure })); placeNow = null; navigator.vibrate?.(15); go('list', true); if (S.ready) setTimeout(() => step === 'list' && !$('card').hidden && !$$('dialog[open]').length && go('spin'), calm ? 600 : 2300); }
   catch (x) { busy = false; if (x.code === 'today') return loadCard(); if (x.code === 'sign_in') { forget(); return go('signin'); } if (x.code === 'blocked') return stop('blocked');
     if (x.code === 'which') go('where'); else if (x.code === 'far') { placeNow = null; go('where', x.detail); } else if (step === 'where') $('whereErr').textContent = CODE[x.code] || CODE.offline; else { go('list'); $('listErr').textContent = CODE[x.code] || CODE.offline; } }
-  finally { busy = false; $('whereList').classList.remove('busy'); if (S) { $('goCheck').disabled = false; $('goCheck').textContent = S.ready ? 'Spin the wheel' : 'Check in'; } } }
+  finally { busy = false; $('whereList').classList.remove('busy'); if (S) paintCheck(); } }
 function paintWhere(far) { const list = C.outlets.length ? C.outlets.map(o => o.name) : STUDIOS.map(s => s[0]); $('whereErr').textContent = ''; $('whereDock').hidden = !far; $('whereH').textContent = far ? 'Are you there yet?' : 'Which studio are you at?'; $('whereP').textContent = far ? `Your phone is ${far} from ${chosen}. If you are there, the team will approve it.` : 'Tap it, and you are checked in.';
   if (far) { const s = STUDIOS.find(x => x[0] === chosen), d = document.createElement('div'); d.className = 'a wPic'; if (s) { const im = new Image(); im.alt = ''; im.src = img(s[1], true); d.append(im); } return $('whereList').replaceChildren(d); }
   $('whereList').replaceChildren(...list.map(n => { const b = document.createElement('button'), s = STUDIOS.find(x => x[0] === n); if (s) { const im = new Image(); im.alt = ''; im.src = img(s[1], true); b.append(im); } b.append(n); b.onclick = () => checkIn(n); return b; })); }
