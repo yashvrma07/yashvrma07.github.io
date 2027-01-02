@@ -1903,19 +1903,19 @@ const CAMPAIGNS = [
    lay(W,H){ const o = [], ph = W < 520, R = Math.min(H*.43, W*.31), cx = ph ? R+6 : W*.36, cy = H*.47, r2 = R*Math.sqrt(8/181), x2 = cx + R + (ph?46:120);
      flower(o,181,cx,cy,R,()=>GOLD); flower(o,8,x2,cy+R*.45,r2,()=>DIM);
      return {o, l:[[x2-(ph?22:40),cy-R*.42,'96%',ph?28:44,'#d8b569','left',700],[x2-(ph?22:40),cy-R*.42+(ph?20:28),'one reel',ph?13:15,'#f4f2ec','left',500],[x2,cy+R*.45+r2+(ph?20:24),'the rest',ph?12:14,'rgba(244,242,236,.7)','center',500]]}; }},
-  {n:'1,200', b:'Tickets sold', s:'Arpit Bala, sold out', key:'One dot is one ticket sold',
-   t:'1,200 tickets, <em>every one sold.</em>',
-   k:[['1,200','tickets for Arpit Bala'],['Sold out','for Karan Kanchan as well'],['Jaipur','at Merlot & Co']],
+  {n:'800', b:'Tickets sold', s:'Arpit Bala, sold out', key:'One dot is one ticket sold',
+   t:'800 tickets, <em>every one sold.</em>',
+   k:[['800','tickets for Arpit Bala'],['Sold out','for Karan Kanchan as well'],['Jaipur','at Merlot & Co']],
    note:'Live events at Merlot & Co, Jaipur, promoted with posters, reels and social media. I also promote smaller club nights, live music evenings and freshers parties.',
-   aria:'1,200 dots arranged like seats facing a stage, one for each ticket sold.',
-   lay(W,H){ const o = [], rows = 20, half = W < 520 ? .98 : 1.12, r1 = Math.min(H*.93, W/(2*Math.sin(half))-6), r0 = r1*.3, cx = W/2, cy = Math.max(6,(H - r1)*.35); let sum = 0; const rr = [];
+   aria:'800 dots arranged like seats facing a stage, one for each ticket sold.',
+   lay(W,H){ const o = [], rows = 17, half = W < 520 ? .98 : 1.12, r1 = Math.min(H*.93, W/(2*Math.sin(half))-6), r0 = r1*.3, cx = W/2, cy = Math.max(6,(H - r1)*.35); let sum = 0; const rr = [];
      for(let i=0;i<rows;i++){ const r = r0 + (r1-r0)*i/(rows-1); rr.push(r); sum += r; }
-     let left = 1200; rr.forEach((r,i)=>{ const n = i === rows-1 ? left : Math.round(1200*r/sum); left -= n; const s = 2*r*half/n;
+     let left = 800; rr.forEach((r,i)=>{ const n = i === rows-1 ? left : Math.round(800*r/sum); left -= n; const s = 2*r*half/n;
        for(let j=0;j<n;j++){ const a = -half + 2*half*(j+.5)/n; o.push([cx + Math.sin(a)*r, cy + Math.cos(a)*r, Math.min(s,(r1-r0)/rows)*.4, GOLD]); } });
      return {o, l:[[cx, cy + r0*.42, 'Stage', W<520?12:15, 'rgba(244,242,236,.8)','center',600]]}; }}
 ];
 const room = $('#room'), rCan = $('#roomCanvas'), roomTabs = $('#roomTabs');
-const DOTS = Array.from({length:1200},()=>({x:0,y:0,r:0,a:0,c:DIM, fx:0,fy:0,fr:0,fa:0, tx:0,ty:0,tr:0,ta:0,tc:DIM, d:0, ox:0,oy:0}));
+const DOTS = Array.from({length:820},()=>({x:0,y:0,r:0,a:0,c:DIM, fx:0,fy:0,fr:0,fa:0, tx:0,ty:0,tr:0,ta:0,tc:DIM, d:0, ox:0,oy:0}));
 let camp = 0, roomT0 = 0, roomBusy = false, roomLabels = [], roomW = 0, roomH = 0, roomLive = false, roomOn = false, roomPtr = null, roomStir = 0;
 roomTabs.innerHTML = CAMPAIGNS.map((c,i)=>`<button class="rt" role="tab" id="rt${i}" aria-controls="roomPanel" aria-selected="${i===0}" tabindex="${i?-1:0}"><span class="n">${c.n}</span><span><b>${c.b}</b><small>${c.s}</small></span></button>`).join('');
 const rTabs = $$('.rt', roomTabs);
@@ -1987,7 +1987,7 @@ function bez(x1,y1,x2,y2){ return t=>{ let u=t; for(let i=0;i<8;i++){ const cx=3
 /* =================== BRAND RING =================== */
 const BRANDS = [
   {n:'CoreFit Plus', c:'Reformer Pilates studio · 189 trial requests in 20 days', now:1, img:'corefit-cadillac', h:'corefitplus.pilates'},
-  {n:'Merlot & Co', c:'Café & bar · Jaipur · 1,200-ticket show sold out', img:'merlot-keychain', h:'merlotandcojaipur'},
+  {n:'Merlot & Co', c:'Café & bar · Jaipur · 800-ticket show sold out', img:'merlot-keychain', h:'merlotandcojaipur'},
   {n:'WTF Gyms', c:'Gym chain · 260+ gyms · 8 pages', img:'brand-wtf-gyms', h:'wtfgyms'},
   {n:'R-Adda', c:'Café & club · Indore · freshers and Bollywood nights', img:'radda-freshers', h:'radda.indore'},
   {n:'Evryday', c:'Supplement brand · identity and packaging', img:'evryday-stick', h:'evryday.wtf'},
